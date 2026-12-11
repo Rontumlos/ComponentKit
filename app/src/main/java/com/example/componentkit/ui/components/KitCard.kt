@@ -1,18 +1,13 @@
 package com.example.componentkit.ui.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.theme.AppTheme
-import androidx.compose.animation.*
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.rotate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,13 +20,12 @@ fun KitCard(
     trailing: (@Composable () -> Unit)? = null,
     details: @Composable ColumnScope.() -> Unit
 ) {
-    val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "arrow")
     ElevatedCard(
         onClick = { onExpandedChange(!expanded) },
         shape = MaterialTheme.shapes.large,
         modifier = modifier.fillMaxWidth()
     ) {
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(16.dp).animateContentSize()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
@@ -42,17 +36,8 @@ fun KitCard(
                     )
                 }
                 trailing?.invoke()
-                Icon(
-                    Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
-                    modifier = Modifier.rotate(rotation)
-                )
             }
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut()
-            ) {
+            if (expanded) {
                 Column(Modifier.padding(top = 12.dp)) { details() }
             }
         }
@@ -65,8 +50,8 @@ private fun KitCardPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                KitCard("Collapsed", "Tap to see details", expanded = false, onExpandedChange = {}) { Text("Details") }
-                KitCard("Expanded", "Tap to hide details", expanded = true, onExpandedChange = {}) { Text("Details") }
+                KitCard("Collapsed", "Tap to see details", false, {}) { Text("Details") }
+                KitCard("Expanded", "Tap to hide details", true, {}) { Text("Details") }
             }
         }
     }
