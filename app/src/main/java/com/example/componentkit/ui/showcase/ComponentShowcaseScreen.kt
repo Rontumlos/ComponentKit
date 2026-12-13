@@ -54,13 +54,13 @@ fun ComponentShowcaseScreen(
                 KitButton("Reset", onClick = { status = Status.Pending }, style = KitButtonStyle.Outlined)
             }
             KitCard(
-                title = "Lab 2-D",
+                title = "Lab 3",
                 subtitle = "Tap to see details",
                 expanded = expanded,
                 onExpandedChange = { expanded = it },
                 trailing = { StatusChip(status) }
             ) {
-                Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+                Text("Hello, ${name.ifBlank { "everyone" }}! This card reads only from MaterialTheme.")
             }
             Text("Rate this lab: $rating of 5", style = MaterialTheme.typography.titleMedium)
             KitRatingBar(rating = rating, onRatingChange = { rating = it })
